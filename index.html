@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Good Come Again Chinese Restaurant — Menu</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --lacquer:#7A1225;
+    --lacquer-deep:#59091A;
+    --sky:#A5D8F3;
+    --sky-deep:#7CC0E8;
+    --navy:#1F4E79;
+    --gold-deep:#A67F0C;
+    --gold:#C9A227;
+    --gold-soft:#E4C765;
+    --ink:#1B1611;
+    --paper:#F7F1E3;
+    --paper-dim:#EFE6D2;
+    --jade:#3F6F52;
+    --chili:#BE4A17;
+  }
+  *{ -webkit-tap-highlight-color: transparent; }
+  body{ background-color: var(--paper); color: var(--ink); font-family: 'Work Sans', sans-serif; }
+  .font-display{ font-family: 'Noto Serif TC', serif; }
+  .font-mono{ font-family: 'Space Mono', monospace; }
+
+  .paper-texture{
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(0,0,0,0.025) 0%, transparent 45%),
+      radial-gradient(circle at 80% 60%, rgba(0,0,0,0.02) 0%, transparent 50%);
+  }
+
+  .seal{
+    position: relative; display: inline-flex; align-items: center; justify-content: center;
+    width: 3.1rem; height: 3.1rem; flex-shrink: 0;
+    background: var(--lacquer); color: var(--gold-soft);
+    font-family: 'Noto Serif TC', serif; font-weight: 700;
+    border-radius: 3px; transform: rotate(-3deg); box-shadow: 0 2px 0 rgba(0,0,0,0.15);
+  }
+  .seal::before{ content:""; position:absolute; inset: 3px; border: 1px solid rgba(228,199,101,0.55); border-radius: 2px; }
+  .seal-mark{ font-size: 1.35rem; line-height:1; }
+
+  .chip{ transition: all .15s ease; }
+  .chip[data-active="true"]{ background: var(--lacquer); color: var(--paper); border-color: var(--lacquer); }
+
+  .navchip{ transition: all .15s ease; white-space: nowrap; }
+  .navchip[data-active="true"]{ background: var(--gold); color: var(--ink); border-color: var(--gold); }
+
+  .panel{ background: var(--paper); border: 1px solid rgba(27,22,17,0.14); }
+
+  .item-row{
+    display: grid;
+    grid-template-columns: 2.5rem 1fr auto auto;
+    align-items: center;
+    column-gap: 0.85rem;
+    padding: 0.65rem 0;
+    border-top: 1px solid rgba(27,22,17,0.08);
+  }
+  .item-row:first-child{ border-top: none; }
+  .item-row:hover{ background: rgba(201,162,39,0.06); }
+
+  .num-badge{
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--lacquer);
+    background: rgba(122,18,37,0.07);
+    border: 1px solid rgba(122,18,37,0.18);
+    border-radius: 4px;
+    text-align: center;
+    padding: 0.15rem 0;
+    line-height: 1.3;
+    width: 2.2rem;
+    justify-self: start;
+    align-self: start;
+  }
+
+  .badge-icon{
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 1.2rem; height: 1.2rem; border-radius: 9999px; flex-shrink: 0;
+  }
+  .badge-spicy{ background: rgba(190,74,23,0.14); color: var(--chili); }
+
+  .info-row{ display: grid; grid-template-columns: 1rem 1fr; column-gap: 0.55rem; align-items: start; }
+
+  /* Add-to-cart control on each item row */
+  .add-btn{
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 1.75rem; height: 1.75rem; border-radius: 9999px; flex-shrink: 0;
+    background: var(--lacquer); color: var(--paper);
+    font-size: 1.1rem; line-height: 1; font-weight: 600;
+    transition: transform .12s ease, background .12s ease;
+  }
+  .add-btn:hover{ background: var(--lacquer-deep); transform: scale(1.08); }
+  .add-btn:active{ transform: scale(0.94); }
+
+  .add-btn-pill{
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+    width: 100%; padding: 0.5rem 0.9rem; border-radius: 9999px; margin-top: 0.75rem;
+    background: var(--lacquer); color: var(--paper);
+    font-family: 'Space Mono', monospace; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em;
+    transition: background .12s ease, transform .12s ease;
+  }
+  .add-btn-pill:hover{ background: var(--lacquer-deep); }
+  .add-btn-pill:active{ transform: scale(0.97); }
+
+  /* Floating cart button */
+  .cart-fab{
+    position: fixed; bottom: 1.25rem; right: 1.25rem; z-index: 40;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 3.4rem; height: 3.4rem; border-radius: 9999px;
+    background: var(--lacquer); color: var(--paper);
+    box-shadow: 0 8px 20px -6px rgba(27,22,17,0.5), 0 2px 0 rgba(0,0,0,0.15);
+    transition: transform .15s ease;
+  }
+  .cart-fab:hover{ transform: translateY(-2px); }
+  .cart-count{
+    position: absolute; top: -0.35rem; right: -0.35rem;
+    min-width: 1.35rem; height: 1.35rem; padding: 0 0.3rem;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 9999px; background: var(--gold); color: var(--ink);
+    font-family: 'Space Mono', monospace; font-size: 0.68rem; font-weight: 700;
+    border: 2px solid var(--paper);
+  }
+
+  /* Cart overlay / panel */
+  .cart-overlay{
+    position: fixed; inset: 0; z-index: 50;
+    background: rgba(27,22,17,0.55);
+    display: flex; justify-content: flex-end;
+  }
+  .cart-panel{
+    width: 100%; max-width: 26rem; height: 100%;
+    background: var(--paper); display: flex; flex-direction: column;
+    box-shadow: -12px 0 30px -10px rgba(0,0,0,0.35);
+  }
+  .cart-line{ display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 0.6rem; padding: 0.75rem 0; border-top: 1px solid rgba(27,22,17,0.1); }
+  .cart-line:first-child{ border-top: none; }
+  .qty-stepper{ display: inline-flex; align-items: center; gap: 0.4rem; }
+  .qty-btn{
+    width: 1.5rem; height: 1.5rem; border-radius: 9999px; border: 1px solid var(--lacquer);
+    color: var(--lacquer); display: inline-flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; line-height: 1; flex-shrink: 0;
+  }
+  .qty-btn:hover{ background: rgba(122,18,37,0.08); }
+  .qty-val{ font-family: 'Space Mono', monospace; font-size: 0.85rem; min-width: 1.1rem; text-align: center; }
+
+  ::selection{ background: var(--gold-soft); color: var(--ink); }
+  .scrollbar-none::-webkit-scrollbar{ display:none; }
+  .scrollbar-none{ -ms-overflow-style:none; scrollbar-width:none; }
+
+  input:focus-visible, button:focus-visible, a:focus-visible{ outline: 2px solid var(--gold); outline-offset: 2px; }
+
+  @media (prefers-reduced-motion: reduce){ .item-row, .chip, .navchip, .add-btn, .cart-fab{ transition:none; } }
+
+  /* ===== Christmas popup ===== */
+  #xmasOverlay{ position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; padding:16px; background:rgba(20,6,10,0.65); }
+  #xmasOverlay[hidden]{ display:none; }
+  .xmas-card{ position:relative; width:100%; max-width:26rem; max-height:92vh; overflow:auto; border-radius:18px; padding:28px 22px 24px; text-align:center; color:#FFF8E6;
+    background: radial-gradient(circle at 50% 0%, rgba(255,255,255,0.12), transparent 60%), linear-gradient(160deg,#B3122E 0%,#7A1225 55%,#0F4A2E 130%);
+    border:3px solid #E4C765; box-shadow:0 20px 60px rgba(0,0,0,0.5); }
+  .xmas-card::before{ content:""; position:absolute; left:0; right:0; top:0; height:10px; border-radius:15px 15px 0 0;
+    background: repeating-linear-gradient(90deg,#1F7A4A 0 14px,#E4C765 14px 28px,#B3122E 28px 42px); }
+    .xmas-card > *:not(.xmas-snow):not(.xmas-close){ position:relative; }
+  .xmas-times{ margin:14px auto 0; display:inline-block; text-align:left; font-family:'JetBrains Mono',ui-monospace,monospace; font-size:13.5px; line-height:1.9; }
+  .xmas-times span{ display:inline-block; min-width:7.6rem; color:#E4C765; }
+  .xmas-close{ position:absolute; top:14px; right:12px; z-index:2; width:32px; height:32px; border-radius:50%; border:1px solid rgba(228,199,101,.6); background:rgba(0,0,0,.25); color:#FFF8E6; font-size:18px; line-height:1; cursor:pointer; }
+  .xmas-ok{ margin-top:18px; padding:9px 26px; border-radius:999px; background:#E4C765; color:#59091A; font-weight:700; border:0; cursor:pointer; }
+
+  /* ===== Site-wide Christmas theme ===== */
+  body.paper-texture{
+    background-color:#FBF6EC;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(179,18,46,0.07) 0%, transparent 38%),
+      radial-gradient(circle at 90% 30%, rgba(31,122,74,0.08) 0%, transparent 40%),
+      radial-gradient(circle at 20% 85%, rgba(31,122,74,0.07) 0%, transparent 40%),
+      radial-gradient(circle, rgba(255,255,255,0.9) 1.5px, transparent 2px),
+      radial-gradient(circle, rgba(179,18,46,0.10) 1px, transparent 1.5px);
+    background-size:auto, auto, auto, 46px 46px, 70px 70px;
+    background-position:0 0,0 0,0 0,0 0,23px 31px;
+  }
+  .garland{ height:26px; position:relative; background:
+      radial-gradient(circle at 10px 6px, #B3122E 0 4px, transparent 5px),
+      radial-gradient(circle at 30px 9px, #E4C765 0 4px, transparent 5px),
+      radial-gradient(circle at 50px 6px, #1F7A4A 0 4px, transparent 5px),
+      radial-gradient(circle at 70px 9px, #fff 0 3.5px, transparent 4.5px);
+    background-size:80px 26px; background-repeat:repeat-x; border-top:5px solid #1F7A4A; box-shadow:0 -1px 0 #14573a inset; }
+  .garland::before{ content:""; position:absolute; left:0; right:0; top:-5px; height:5px;
+    background:repeating-linear-gradient(90deg,#1F7A4A 0 12px,#2a9460 12px 24px); }
+  main h2.font-display::before{ content:"❄ "; color:#B3122E; font-size:.7em; vertical-align:middle; }
+  main h2.font-display::after{ content:" 🎄"; font-size:.7em; vertical-align:middle; }
+  header h1::after{ content:" 🎄"; font-size:.6em; }
+
+  .decor-row{ text-align:center; font-size:26px; letter-spacing:.6em; padding:6px 0 2px; user-select:none; }
+  .hero-decor{ position:absolute; font-size:34px; user-select:none; pointer-events:none; opacity:.9; }
+</style>
+</head>
+<body class="paper-texture">
+
+<!-- ============ HOLIDAY NOTICE ============ -->
+<div class="text-center px-4 py-2.5 text-sm font-semibold" style="background: var(--lacquer-deep); color: var(--gold-soft);">
+  🎄 We are open as usual during the Christmas and New Year holidays! See you on Dec 25, Dec 26, Dec 31 and Jan 1. 🎄
+</div>
+<div class="garland" aria-hidden="true"></div>
+
+<!-- ============ HERO ============ -->
+<header class="relative overflow-hidden" style="background: linear-gradient(180deg, #FBF8F1 0%, #F6F0E2 100%);">
+  <div class="absolute inset-0 opacity-[0.07]" style="background-image: repeating-linear-gradient(45deg, var(--gold) 0, var(--gold) 1px, transparent 1px, transparent 26px);"></div>
+
+  <div class="max-w-6xl mx-auto px-6 pt-10 pb-8 relative">
+    <div class="flex items-start justify-between gap-6 flex-wrap">
+      <div>
+        <h1 data-sh class="font-display font-900 leading-[0.95]" style="color: var(--gold-deep); font-size: clamp(2.1rem, 5.4vw, 3.9rem);">
+          Good Come Again
+        </h1>
+        <p data-sh class="font-display text-xl mt-1" style="color: var(--gold-deep);">Chinese Restaurant</p>
+        <p class="mt-2 font-mono text-[11px] tracking-[0.3em] uppercase" id="heroKicker" data-sh style="color: var(--gold-deep);">Dine-in, Take-out and Delivery &middot; Windsor, ON</p>
+      </div>
+
+      <!-- COMPACT INFO PANEL -->
+      <div class="rounded-lg px-4 py-3 border text-xs" style="background: rgba(122,18,37,0.96); border-color: rgba(228,199,101,0.4); color: var(--paper); min-width: 16.5rem; max-width: 18rem;">
+        <a href="https://www.google.com/maps/place/4691+Wyandotte+St+E,+Windsor,+ON+N8Y+1H6/@42.3261989,-82.9827923,17z/data=!3m1!4b1!4m6!3m5!1s0x883b2b457c632983:0x9ad45767d429fc78!8m2!3d42.3261989!4d-82.9802174!16s%2Fg%2F11q2ncwjd1?hl=en&amp;entry=ttu&amp;g_ep=EgoyMDI2MDgyNi4wIKXMDSoASAFQAw%3D%3D"
+           target="_blank" rel="noopener noreferrer"
+           class="flex items-center gap-2 rounded-md px-2.5 py-1.5 -mx-1 border font-semibold group transition-colors"
+           style="border-color: rgba(228,199,101,0.4); background: rgba(228,199,101,0.08); color: var(--gold-soft);">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.1-7-11a7 7 0 1 1 14 0c0 4.9-7 11-7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>
+          <span class="group-hover:underline underline-offset-2">4691 Wyandotte St E, Windsor</span>
+        </a>
+        <p class="font-mono mt-1.5 ml-1">(519) 251-8886</p>
+        <p class="mt-1.5 ml-1 leading-snug">We are available on DoorDash, Uber Eats and SKIP for delivery.</p>
+      </div>
+    </div>
+
+    <!-- TWO SEPARATE INFO BLOCKS: Opening Hours / Delivery & Payment (0.75x scaled) -->
+    <div class="mt-6 grid sm:grid-cols-2 gap-3">
+      <div class="rounded-lg px-[15px] py-[12px] border" style="background: rgba(122,18,37,0.96); border-color: rgba(228,199,101,0.4);">
+        <p class="font-semibold text-[12.4px] uppercase tracking-wide" style="color: var(--gold-soft);">Opening Hours</p>
+        <table class="mt-2 font-mono text-[12.4px] leading-relaxed" style="border-collapse: collapse; color: rgba(247,241,227,0.88);">
+          <tbody>
+            <tr><td class="pr-4 py-0.5">Sunday</td><td class="py-0.5">12:00 PM – 9:00 PM</td></tr>
+            <tr><td class="pr-4 py-0.5">Monday</td><td class="py-0.5">11:00 AM – 9:00 PM</td></tr>
+            <tr><td class="pr-4 py-0.5">Tuesday</td><td class="py-0.5">CLOSED</td></tr>
+            <tr><td class="pr-4 py-0.5">Wednesday</td><td class="py-0.5">11:00 AM – 9:00 PM</td></tr>
+            <tr><td class="pr-4 py-0.5">Thursday</td><td class="py-0.5">11:00 AM – 9:00 PM</td></tr>
+            <tr><td class="pr-4 py-0.5">Friday</td><td class="py-0.5">11:00 AM – 10:00 PM</td></tr>
+            <tr><td class="pr-4 py-0.5">Saturday</td><td class="py-0.5">11:00 AM – 10:00 PM</td></tr>
+          </tbody>
+        </table>
+        <p class="text-[12.4px] opacity-90 mt-2" style="color: rgba(247,241,227,0.88);">(Regular hours on holidays)</p>
+      </div>
+
+      <div class="rounded-lg px-[15px] py-[12px] border" style="background: rgba(122,18,37,0.96); border-color: rgba(228,199,101,0.4);">
+        <p class="font-semibold text-[12.4px] uppercase tracking-wide" style="color: var(--gold-soft);">Delivery</p>
+        <p class="mt-1 leading-snug text-[12.4px]" id="deliveryText" style="color: rgba(247,241,227,0.88);">Free delivery on orders of $35+ before tax within 3&nbsp;km.<br>For deliveries beyond 3&nbsp;km, a delivery fee of $1 per km will be charged based on the total distance (e.g., 4&nbsp;km = $4, 5&nbsp;km = $5).</p>
+
+        <p class="mt-3 font-semibold text-[12.4px] uppercase tracking-wide" style="color: var(--gold-soft);">Payment</p>
+        <p class="mt-1 leading-snug text-[12.4px]" id="paymentText" style="color: rgba(247,241,227,0.88);">Debit or Visa machine fee $2 (Only for delivery)</p>
+      </div>
+    </div>
+
+    <!-- Search -->
+    <div class="mt-7 max-w-xl">
+      <div class="relative">
+        <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4" style="color: var(--lacquer);" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/></svg>
+        <input id="searchInput" type="text" placeholder="Search dishes — e.g. &quot;kung pao&quot;, &quot;lo mein&quot;, &quot;dumpling&quot;"
+          class="w-full pl-11 pr-4 py-3 rounded-full font-medium text-[15px] shadow-lg focus:outline-none"
+          style="background: var(--paper); color: var(--ink);">
+      </div>
+      <div class="flex flex-wrap gap-2 mt-3">
+        <button data-sh class="chip font-mono text-xs uppercase tracking-wide px-3.5 py-1.5 rounded-full border inline-flex items-center gap-1.5" data-filter="spicy" data-active="false" style="border-color: var(--gold-deep); color: var(--gold-deep);">
+          <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 10c-2 2-2 6 1 8s7 1 9-2c2-3 2-7-1-9"/><path d="M9 3c2 1 2 3 1 4.5S8 9 8 9"/></svg>
+          <span id="filterSpicyLabel">Spicy</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="decor-row" aria-hidden="true" style="background:#FBF6EC;">⛄🎁🎄⭐🎄🎁⛄</div>
+<!-- ============ STICKY CATEGORY NAV ============ -->
+<nav id="catNav" class="sticky top-0 z-30 border-b" style="background: var(--paper); border-color: rgba(27,22,17,0.12);">
+  <div class="max-w-6xl mx-auto px-6">
+    <div id="navScroller" class="flex gap-2 overflow-x-auto scrollbar-none py-3"></div>
+  </div>
+</nav>
+
+<main class="max-w-6xl mx-auto px-6 py-10">
+  <p id="resultCount" class="font-mono text-xs uppercase tracking-widest mb-6" style="color: var(--lacquer);"></p>
+  <div id="menuRoot"></div>
+  <div id="emptyState" class="hidden text-center py-24">
+    <div class="seal mx-auto mb-4"><span class="seal-mark">無</span></div>
+    <p class="font-display text-xl" id="emptyTitle">Nothing matches that search.</p>
+    <p class="text-sm mt-1 opacity-70" id="emptySubtitle">Try a different dish name or clear the filters.</p>
+  </div>
+
+  <!-- ============ COMBOS ============ -->
+  <div class="decor-row" aria-hidden="true">🎄🎁⭐🎁🎄</div>
+  <section id="cat-combos" class="scroll-mt-24 mt-16">
+    <div class="mb-6">
+      <h2 class="font-display text-3xl" id="combosTitle">Combos</h2>
+      <p class="font-mono text-sm" id="combosSubtitle" style="color: var(--lacquer);">$16.99 each</p>
+    </div>
+    <div id="comboGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  </section>
+
+  <!-- ============ DINNER SPECIALTY ============ -->
+  <section id="cat-dinner" class="scroll-mt-24 mt-16 mb-10">
+    <div class="mb-2">
+      <h2 class="font-display text-3xl" id="dinnerTitle">Dinner Specialty</h2>
+      <p class="font-mono text-sm" id="dinnerSubtitle" style="color: var(--lacquer);">Fortune cookie included with each</p>
+    </div>
+    <div id="dinnerGrid" class="grid md:grid-cols-2 gap-4 mt-6"></div>
+  </section>
+
+  <!-- ============ DRINKS (bottom of menu) ============ -->
+  <div class="decor-row" aria-hidden="true">🔔🎅🔔</div>
+  <section id="cat-drinks" class="scroll-mt-24 mt-16 mb-4">
+    <div class="mb-4">
+      <h2 class="font-display text-3xl" id="drinksTitle">Drinks</h2>
+    </div>
+    <div class="panel rounded-lg px-4" data-grid></div>
+  </section>
+</main>
+
+<div class="garland" aria-hidden="true"></div>
+<footer class="py-10" style="background: var(--ink); color: var(--paper);">
+  <div class="max-w-6xl mx-auto px-6 flex flex-wrap items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <div class="seal" style="transform:rotate(2deg);"><span class="seal-mark">再</span></div>
+      <div>
+        <p class="font-display text-lg" id="footerBrand">Good Come Again</p>
+        <p class="text-xs opacity-60 font-mono">4691 Wyandotte St E, Windsor, ON.<br>(519) 251-8886</p>
+      </div>
+    </div>
+    <p class="w-full text-center font-display text-lg" style="color:var(--gold-soft);">🎄 Merry Christmas and Happy New Year! 🎄</p>
+    <p class="text-xs opacity-50 font-mono" id="footerNote">Menu digitized for reference — prices subject to change in-store.</p>
+  </div>
+</footer>
+
+<!-- ============ CART FLOATING BUTTON ============ -->
+<button class="cart-fab" onclick="openCart()" aria-label="Open cart">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1.4"/><circle cx="18" cy="21" r="1.4"/><path d="M2.5 3h2l2.2 12.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L21 7H5.4"/></svg>
+  <span class="cart-count" id="cartCount">0</span>
+</button>
+
+<!-- ============ CART OVERLAY / PANEL ============ -->
+<div id="cartOverlay" class="cart-overlay hidden" onclick="if(event.target===this) closeCart()">
+  <div class="cart-panel">
+    <div class="flex items-center justify-between px-5 py-4 border-b" style="border-color: rgba(27,22,17,0.1);">
+      <h3 class="font-display text-2xl" id="cartTitle">Your Cart</h3>
+      <button onclick="closeCart()" aria-label="Close cart" class="w-8 h-8 rounded-full inline-flex items-center justify-center" style="color: var(--lacquer);">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-5">
+      <div id="cartItems"></div>
+      <p id="cartEmpty" class="text-sm opacity-60 py-10 text-center hidden">Your cart is empty.</p>
+    </div>
+
+    <div class="px-5 py-4 border-t text-sm" style="border-color: rgba(27,22,17,0.1);">
+      <div class="flex justify-between py-0.5">
+        <span id="cartSubtotalLabel" class="opacity-70">Subtotal</span>
+        <span class="font-mono" id="cartSubtotalValue">$0.00</span>
+      </div>
+      <div class="flex justify-between py-0.5">
+        <span id="cartTaxLabel" class="opacity-70">Tax (13%)</span>
+        <span class="font-mono" id="cartTaxValue">$0.00</span>
+      </div>
+      <div class="flex justify-between py-1.5 mt-1 border-t font-semibold text-base" style="border-color: rgba(27,22,17,0.12);">
+        <span id="cartTotalLabel">Total</span>
+        <span class="font-mono" style="color: var(--lacquer);" id="cartTotalValue">$0.00</span>
+      </div>
+    </div>
+
+    <div class="px-5 py-4 text-center" style="background: var(--lacquer-deep);">
+      <p class="text-xs" id="cartCallText" style="color: rgba(247,241,227,0.85);">To place your order, please call</p>
+      <a href="tel:+15192518886" class="font-display text-xl inline-block mt-1" style="color: var(--gold-soft);">(519) 251-8886</a>
+      <p class="text-[11px] leading-snug mt-2" id="cartDeliveryNote" style="color: rgba(247,241,227,0.85);">Free delivery on orders of $35+ before tax within 3&nbsp;km.<br>For deliveries beyond 3&nbsp;km, a delivery fee of $1 per km will be charged based on the total distance (e.g., 4&nbsp;km = $4, 5&nbsp;km = $5).<br>Debit or Visa machine fee $2 (Only for delivery)</p>
+    </div>
+  </div>
+</div>
+
+<script>
+// ---------------------------------------------------------------
+// TAGGING
+// ---------------------------------------------------------------
+function autoTags(name){
+  const n = name.toLowerCase();
+  const tags = [];
+  if (/(kung pao|szechuan|spicy|curry|hunan|hot and sour|general tao)/.test(n)) tags.push('spicy');
+  return tags;
+}
+function mk(num, name, price){ return { num, name, price, tags: autoTags(name) }; }
+
+// ---------------------------------------------------------------
+// MENU DATA
+// ---------------------------------------------------------------
+const menu = [
+  { id:"starters", title:"Appetizers / Starters", icon:"🥟", items:[
+    mk("0","French Fries","$7.99"), mk("1","Egg Roll","$2.59"), mk("2","Spring Roll (Vegetable)","$2.59"),
+    mk("3","Deep Fried Wonton (12pc)","$6.95"), mk("4","Fried Chicken Wings","$15.99"),
+    mk("5","Honey Garlic Chicken Wings","$15.99"), mk("6","Honey Garlic Spareribs","$15.99"),
+    mk("7","Buffalo Chicken Wings","$15.99"), mk("8","BBQ Pork","$15.99"), mk("9","Crab Rangoon (8pc)","$12.99"),
+    mk("10","Steamed Dumpling with Pork (8pc)","$10.99"), mk("11","Fried Dumpling with Pork (8pc)","$10.99"),
+  ]},
+  { id:"soup", title:"Soup", icon:"🥣", items:[
+    mk("12","Wonton Soup","$3.49"), mk("13","Vegetable Noodle Soup","$3.49"), mk("14","Egg Drop Soup","$3.49"),
+    mk("15","Chicken Noodle Soup","$3.49"), mk("16","Hot and Sour Soup","$5.99"), mk("17","House Specialty Soup","$6.99"),
+  ]},
+  { id:"friedrice", title:"Fried Rice", icon:"🍚", items:[
+    mk("18","Steamed Rice","$2.49"), mk("19","Plain Fried Rice","$7.99"), mk("20","Vegetable Fried Rice","$11.99"),
+    mk("21","Mushroom Fried Rice","$12.99"), mk("22","Roast Pork Fried Rice","$13.99"), mk("23","Chicken Fried Rice","$13.99"),
+    mk("24","Beef Fried Rice","$14.99"), mk("25","Shrimp Fried Rice","$14.99"), mk("26","Young Chow Fried Rice","$14.99"),
+    mk("27","House Specialty Fried Rice","$15.99"),
+  ]},
+  { id:"chopsuey", title:"Chop Suey", subtitle:"(Includes bean sprouts, onions and carrots)", icon:"🥡", items:[
+    mk("28","Vegetable Chop Suey","$11.99"), mk("29","Pork Chop Suey","$14.99"), mk("30","Beef Chop Suey","$15.99"),
+    mk("31","Chicken Chop Suey","$14.99"), mk("32","Shrimp Chop Suey","$15.99"), mk("33","House Specialty Chop Suey","$17.99"),
+  ]},
+  { id:"curry", title:"Curry Dishes", icon:"🍛", items:[
+    mk("34","Roasted Pork Curry","$15.99"), mk("35","Chicken Curry","$15.99"), mk("36","Beef Curry","$16.99"),
+    mk("37","Shrimp Curry","$16.99"), mk("38","House Specialty Curry","$17.99"),
+  ]},
+  { id:"shanghai", title:"Shanghai Spicy Noodle", icon:"🌶️", forceSpicy:true, items:[
+    mk("39","Vegetable Noodle","$13.99"), mk("40","Roast Pork Spicy Noodle","$15.99"), mk("41","Chicken Spicy Noodle","$15.99"),
+    mk("42","Beef Noodle","$16.99"), mk("43","Shrimp Noodle","$16.99"), mk("44","House Specialty Noodle","$17.99"),
+  ]},
+  { id:"meinfeng", title:"Mein Feng", icon:"🍜", items:[
+    mk("45","Vegetable Mein Feng","$13.99"), mk("46","Roast Pork Mein Feng","$15.99"), mk("47","Chicken Mein Feng","$15.99"),
+    mk("48","Beef Mein Feng","$16.99"), mk("49","Shrimp Mein Feng","$16.99"), mk("50","Singapore Special Mein Feng","$16.99"),
+    mk("51","House Specialty Mein Feng","$17.99"),
+  ]},
+  { id:"hofeng", title:"Ho Feng", icon:"🍲", items:[
+    mk("52","Vegetable Ho Feng","$13.99"), mk("53","Roast Pork Ho Feng","$15.99"), mk("54","Chicken Ho Feng","$15.99"),
+    mk("55","Beef Ho Feng","$16.99"), mk("56","Shrimp Ho Feng","$16.99"), mk("57","House Specialty Ho Feng","$17.99"),
+  ]},
+  { id:"lomein", title:"Lo Mein", icon:"🥢", items:[
+    mk("58","Vegetable Lo Mein","$14.99"), mk("59","Roast Pork Lo Mein","$15.99"), mk("60","Chicken Lo Mein","$15.99"),
+    mk("61","Beef Lo Mein","$16.99"), mk("62","Shrimp Lo Mein","$16.99"), mk("63","House Specialty Lo Mein","$17.99"),
+  ]},
+  { id:"eggnoodle", title:"Cantonese Egg Noodle", icon:"🍳", items:[
+    mk("64","Vegetable Egg Noodle","$13.99"), mk("65","Roast Pork Egg Noodle","$14.99"), mk("66","Chicken Egg Noodle","$14.99"),
+    mk("67","Beef Egg Noodle","$15.99"), mk("68","Shrimp Egg Noodle","$16.99"), mk("69","House Specialty Egg Noodle","$17.99"),
+    mk("70","Cantonese Chow Mein","$17.99"),
+  ]},
+  { id:"roastpork", title:"Roast Pork", icon:"🍖", items:[
+    mk("71","Sweet & Sour Pork","$16.99"), mk("72","Roast Pork with Broccoli","$14.99"),
+    mk("73","Roast Pork with Vegetables & Almonds","$14.99"), mk("74","Roast Pork with Chinese Vegetable","$14.99"),
+    mk("75","Roast Pork with Black Bean Sauce","$14.99"), mk("76","Roast Pork with Mixed Vegetable","$14.99"),
+    mk("77","Roast Pork with Mushroom","$14.99"), mk("78","Kung Pao Roast Pork","$14.99"),
+    mk("79","Roast Pork with Szechuan","$14.99"), mk("80","Roast Pork with Hunan","$14.99"),
+  ]},
+  { id:"beef", title:"Beef", icon:"🥩", items:[
+    mk("81","Pepper Steak with Onion","$16.99"), mk("82","Beef with Broccoli","$16.99"),
+    mk("83","Beef with Vegetables & Almonds","$16.99"), mk("84","Beef with Chinese Vegetable","$16.99"),
+    mk("85","Beef with Black Bean Sauce","$16.99"), mk("86","Beef with Mixed Vegetable","$16.99"),
+    mk("87","Beef with Mushroom","$16.99"), mk("88","Crispy Skin Beef","$18.99"), mk("89","Spicy Beef","$18.99"),
+    mk("90","Kung Pao Beef","$16.99"), mk("91","Beef with Szechuan","$16.99"), mk("92","Beef with Hunan","$16.99"),
+  ]},
+  { id:"chicken", title:"Chicken", icon:"🍗", items:[
+    mk("93","Sweet & Sour Chicken Ball","$16.99"), mk("94","Sesame Chicken","$16.99"), mk("95","Lemon Chicken","$16.99"),
+    mk("96","Chicken Soo Gai","$16.99"), mk("97","Chicken with Black Bean Sauce","$16.99"),
+    mk("98","Chicken with Mixed Vegetables","$16.99"), mk("99","Chicken with Cashews","$16.99"),
+    mk("100","Kung Pao Chicken","$16.99"), mk("101","Honey Garlic Chicken","$16.99"), mk("102","Almond Chicken","$16.99"),
+    mk("103","Chicken with Broccoli","$16.99"), mk("104","Chicken with Vegetables & Almond","$16.99"),
+    mk("105","Moo Goo Gai Pan","$16.99"), mk("106","Sweet & Sour Hong Kong Chicken","$16.99"),
+    mk("107","General Tao Chicken","$16.99"), mk("108","Orange Chicken","$16.99"),
+  ]},
+  { id:"shrimp", title:"Shrimp", icon:"🍤", items:[
+    mk("109","Shrimp with Broccoli","$18.99"), mk("110","Shrimp with Vegetables & Almond","$18.99"),
+    mk("111","Shrimp with Chinese Vegetable","$18.99"), mk("112","Shrimp with Black Bean Sauce","$18.99"),
+    mk("113","Shrimp with Mixed Vegetable","$18.99"), mk("114","Shrimp with Cashews","$18.99"),
+    mk("115","Kung Pao Shrimp","$18.99"), mk("116","Shrimp with Lobster Sauce","$18.99"),
+    mk("117","Sweet & Sour Shrimp","$16.99"), mk("118","Szechuan Shrimp","$18.99"),
+  ]},
+  { id:"eggfooyoung", title:"Egg Foo Young", icon:"🍳", items:[
+    mk("119","Mushroom Egg Foo Young","$13.99"), mk("120","Roast Pork Egg Foo Young","$15.99"),
+    mk("121","Chicken Egg Foo Young","$15.99"), mk("122","Beef Egg Foo Young","$15.99"),
+    mk("123","Shrimp Egg Foo Young","$16.99"), mk("124","House Specialty Egg Foo Young","$17.99"),
+  ]},
+  { id:"paithai", title:"Pai Thai", icon:"🍝", forceSpicy:true, items:[
+    mk("125","Vegetable Pai Thai","$13.99"), mk("126","Roast Pork Pai Thai","$15.99"), mk("127","Chicken Pai Thai","$15.99"),
+    mk("128","Beef Pai Thai","$16.99"), mk("129","Shrimp Pai Thai","$16.99"), mk("130","House Specialty Pai Thai","$17.99"),
+  ]},
+  { id:"lunch", title:"Lunch Specialty (till 3pm)", subtitle:"$12.99 each · Includes chicken fried rice", icon:"🍱", items:[
+    mk("L1","Sweet & Sour Pork / Chicken","$12.99"), mk("L2","Chicken / Pork Lo Mein","$12.99"),
+    mk("L3","Moo Goo Gai Pan","$12.99"), mk("L4","Chicken / Beef with Broccoli","$12.99"),
+    mk("L5","Curry Beef / Chicken","$12.99"), mk("L6","Chicken / Beef with Mixed Vegetable","$12.99"),
+    mk("L7","Chicken Chop Suey","$12.99"), mk("L8","Fried Chicken Wings","$12.99"),
+    mk("L9","Chicken / Pork Egg Noodle","$12.99"), mk("L10","Chicken / Beef with Garlic Sauce","$12.99"),
+    mk("L12","Sesame Chicken","$12.99"), mk("L13","General Tao Chicken","$12.99"),
+  ]},
+  { id:"dimsum", title:"Dim Sum", icon:"🥟", items:[
+    mk("D1","Shrimp Dumplings (3pc)","$6.49"), mk("D2","Pork Siu-Mai (3 pc)","$5.49"),
+    mk("D4","Glutinous Rice (2pc)","$5.49"), mk("D5","Beef Ball (3 pc)","$5.49"), mk("D6","Salted Egg Lava Bun (3 pc)","$4.49"),
+    mk("D7","BBQ Pork Bun (3 pc)","$5.49"), mk("D8","Stuffed Tofu","$5.49"), mk("D9","Sesame Balls (3pc)","$5.49"),
+    mk("D10","Mini Bun (3pc) & Condensed Milk","$5.49"),
+  ]},
+];
+
+// force spicy tag across an entire category (Shanghai Spicy Noodle)
+menu.forEach(section => {
+  if (section.forceSpicy) {
+    section.items.forEach(item => { if (!item.tags.includes('spicy')) item.tags.push('spicy'); });
+  }
+});
+
+// house-specialty / mixed-protein dishes that combine several proteins — flag with a small text note
+const mixedProteinDishes = new Set([
+  "House Specialty Fried Rice",
+  "House Specialty Chop Suey",
+  "House Specialty Curry",
+  "House Specialty Noodle",
+  "House Specialty Mein Feng",
+  "House Specialty Ho Feng",
+  "House Specialty Lo Mein",
+  "House Specialty Egg Noodle",
+  "Cantonese Chow Mein",
+]);
+menu.forEach(section => {
+  section.items.forEach(item => {
+    if (item.name === "House Specialty Soup" && !item.desc) item.desc = "Contains shrimp, BBQ pork and chicken";
+    if (item.name === "House Specialty Egg Foo Young" && !item.desc) item.desc = "Contains shrimp, pork, chicken and selected vegetables";
+    if (mixedProteinDishes.has(item.name) && !item.desc) {
+      item.desc = "Contains shrimp, BBQ pork, chicken and selected vegetables";
+    }
+  });
+});
+
+// Drinks — rendered as its own section at the very bottom of the page
+const drinksSection = { id:"drinks", title:"Drinks", icon:"🥤", items:[
+  { num:"", name:"Soft Drinks", price:"$1.99", tags:[], desc:"Coke / Diet Coke / Pepsi / Diet Pepsi / Sprite / Fuze Iced Tea / Ginger Ale" },
+  { num:"", name:"Fanta", price:"$1.99", tags:[], desc:"Pineapple / Orange / Strawberry" },
+]};
+
+const combos = [
+  { id:"C1", items:["Egg Roll","Chicken Ball","Chicken Chop Suey","Chicken Fried Rice"] },
+  { id:"C2", items:["Egg Roll","Chicken Soo Gai","Chicken Chop Suey","Chicken Fried Rice"] },
+  { id:"C3", items:["Egg Roll","Lemon Chicken","Beef Mixed Vegetable","Chicken Fried Rice"] },
+  { id:"C4", items:["Egg Roll","Sweet & Sour Pork","Chicken Chop Suey","Chicken Fried Rice"] },
+  { id:"C5", items:["Egg Roll","Sweet & Sour Chicken","Chicken Chop Suey","Chicken Fried Rice"] },
+  { id:"C6", items:["Egg Roll","Sweet & Sour Shrimp","Chicken Wings","Chicken Fried Rice"] },
+  { id:"C7", items:["Egg Roll","Sweet & Sour Chicken","Beef with Vegetable & Almond","Chicken Fried Rice"] },
+  { id:"C8", items:["Egg Roll","Sweet & Sour Pork","Sesame Chicken","Chicken Fried Rice"] },
+  { id:"C9", items:["Egg Roll","Sweet & Sour Chicken","General Tao Chicken","Chicken Fried Rice"] },
+  { id:"C10", items:["Egg Roll","Spareribs","Pepper Steak","Chicken Fried Rice"] },
+  { id:"C11", items:["Egg Roll","Sweet & Sour Chicken","Beef with Broccoli","Chicken Fried Rice"] },
+  { id:"C12", items:["Egg Roll","Lemon Chicken","Beef with Broccoli","Chicken Fried Rice"] },
+  { id:"C13", items:["Egg Roll","Sweet & Sour Chicken","Pork Lo Mein","Chicken Fried Rice"] },
+  { id:"C14", items:["Egg Roll","Sweet & Sour Shrimp","Sweet & Sour Chicken","Chicken Fried Rice"] },
+  { id:"C15", items:["Spring Roll","Mixed Vegetables","Vegetable Lo Mein","Vegetable Fried Rice"] },
+];
+
+const dinners = [
+  { name:"Dinner A for 2", price:"$35.95", items:["2 Egg Rolls","Wonton Soup","Sweet & Sour Chicken","Chicken Chop Suey","Chicken Fried Rice"] },
+  { name:"Dinner B for 2", price:"$39.95", items:["2 Spring Rolls","Wonton Soup","Sesame Chicken","Hunan Beef","Chicken Fried Rice"] },
+  { name:"Dinner A for 3", price:"$52.95", items:["3 Egg Rolls","Wonton Soup","Sweet & Sour Chicken","General Tao Chicken","Beef with Vegetable and Almonds","Chicken Fried Rice"] },
+  { name:"Dinner B for 3", price:"$57.95", items:["3 Spring Rolls","Wonton Soup","Sesame Chicken","Sweet & Sour Chicken","Beef with Broccoli","Chicken Fried Rice"] },
+  { name:"Dinner A for 4", price:"$69.95", items:["4 Egg Rolls","Wonton Soup","Sesame Chicken","Sweet & Sour Chicken","Chicken Chop Suey","Beef with Mushrooms","Chicken Fried Rice"] },
+  { name:"Dinner B for 4", price:"$75.95", items:["4 Spring Rolls","Wonton Soup","Cantonese Chow Mein","Sweet & Sour Chicken","Kung Pao Chicken","Beef Chop Suey","Chicken Fried Rice"] },
+  { name:"Dinner A for 5", price:"$87.95", items:["5 Egg Rolls","Wonton Soup","Sweet & Sour Chicken","Sweet & Sour Shrimp","Chicken Chop Suey","Tai Dop Voy","General Tao Chicken","House Specialty Fried Rice"] },
+  { name:"Dinner B for 5", price:"$93.95", items:["5 Spring Rolls","Wonton Soup","Sweet & Sour Chicken","Beef with Mixed Vegetables","Cantonese Lo Mein","Lemon Chicken","Honey Garlic Spareribs","House Specialty Fried Rice"] },
+  { name:"Dinner A for 6", price:"$104.95", items:["6 Egg Rolls","Wonton Soup","Sweet & Sour Chicken","Sweet & Sour Shrimp","Chicken Chop Suey","Kung Pao Chicken","Sesame Chicken","Cantonese Chow Mein","House Specialty Fried Rice"] },
+  { name:"Dinner B for 6", price:"$108.95", items:["6 Spring Rolls","Wonton Soup","Sweet & Sour Chicken","Beef with Mixed Vegetables","Lemon Chicken","Honey Garlic Spareribs","Szechuan Shrimp","House Specialty Fried Rice"] },
+];
+
+
+
+// ---------------------------------------------------------------
+// ICON BADGES
+// ---------------------------------------------------------------
+const spicyIconSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" width="11" height="11"><path d="M6 10c-2 2-2 6 1 8s7 1 9-2c2-3 2-7-1-9"/><path d="M9 3c2 1 2 3 1 4.5S8 9 8 9"/></svg>`;
+
+function tagBadge(tag){
+  if (tag === 'spicy') {
+    return `<span class="badge-icon badge-spicy" title="Spicy" aria-label="Spicy">${spicyIconSvg}</span>`;
+  }
+  return '';
+}
+
+function parsePrice(str){ return parseFloat(String(str).replace(/[^0-9.]/g, '')) || 0; }
+function escJs(s){ return String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'"); }
+
+// Tags are rendered inline, immediately after the dish name — never before it.
+function renderItemRow(item, sectionId){
+  const row = document.createElement('div');
+  row.className = 'item-row';
+  row.dataset.name = item.name.toLowerCase();
+  row.dataset.tags = item.tags.join(',');
+  const desc = item.desc || '';
+  const key = (sectionId || 'x') + '::' + item.name;
+  const price = parsePrice(item.price);
+  row.innerHTML = `
+    <span class="num-badge">${item.num || ''}</span>
+    <div>
+      <p class="font-medium leading-snug text-[15px] flex items-center flex-wrap gap-1.5">
+        <span>${item.name}</span>${item.tags.map(tagBadge).join('')}
+      </p>
+      ${desc ? `<p class="text-xs italic opacity-65 mt-0.5">${desc}</p>` : ''}
+    </div>
+    <span class="font-mono text-sm shrink-0 pt-0.5" style="color: var(--lacquer);">${item.price}</span>
+    <button class="add-btn" onclick="addToCart('${escJs(key)}', '${escJs(item.name)}', ${price}, '${escJs(item.num || '')}')" aria-label="Add to cart">+</button>
+  `;
+  return row;
+}
+
+// ---------------------------------------------------------------
+// RENDER
+// ---------------------------------------------------------------
+const navScroller = document.getElementById('navScroller');
+const menuRoot = document.getElementById('menuRoot');
+const resultCount = document.getElementById('resultCount');
+const emptyState = document.getElementById('emptyState');
+
+function renderMenu(){
+  menuRoot.innerHTML = '';
+  navScroller.innerHTML = `<button class="navchip font-mono text-xs uppercase tracking-wide px-4 py-1.5 rounded-full border shrink-0" data-active="true" style="border-color: var(--lacquer); color: var(--lacquer);" onclick="scrollToTop()">All</button>`;
+
+  menu.forEach(section => {
+    const btn = document.createElement('button');
+    btn.className = 'navchip font-mono text-xs uppercase tracking-wide px-4 py-1.5 rounded-full border shrink-0';
+    btn.style.borderColor = 'var(--lacquer)';
+    btn.style.color = 'var(--lacquer)';
+    btn.dataset.active = 'false';
+    btn.textContent = section.title;
+    btn.onclick = () => document.getElementById('cat-' + section.id).scrollIntoView({behavior:'smooth', block:'start'});
+    navScroller.appendChild(btn);
+
+    const sec = document.createElement('section');
+    sec.id = 'cat-' + section.id;
+    sec.className = 'scroll-mt-24 mb-12';
+    sec.innerHTML = `
+      <div class="mb-4">
+        <h2 class="font-display text-3xl">${section.title}</h2>
+        ${section.subtitle ? `<p class="font-mono text-sm" style="color: var(--lacquer);">${section.subtitle}</p>` : ''}
+      </div>
+      <div class="panel rounded-lg px-4" data-grid></div>
+    `;
+    const grid = sec.querySelector('[data-grid]');
+    section.items.forEach(item => grid.appendChild(renderItemRow(item, section.id)));
+    menuRoot.appendChild(sec);
+  });
+
+  const extraNavTargets = [
+    ['cat-combos', 'Combos'],
+    ['cat-dinner', 'Dinner Specialty'],
+    ['cat-drinks', 'Drinks'],
+  ];
+  extraNavTargets.forEach(([targetId, label]) => {
+    const btn = document.createElement('button');
+    btn.className = 'navchip font-mono text-xs uppercase tracking-wide px-4 py-1.5 rounded-full border shrink-0';
+    btn.style.borderColor = 'var(--lacquer)';
+    btn.style.color = 'var(--lacquer)';
+    btn.dataset.active = 'false';
+    btn.textContent = label;
+    btn.onclick = () => document.getElementById(targetId).scrollIntoView({behavior:'smooth', block:'start'});
+    navScroller.appendChild(btn);
+  });
+}
+
+function renderDrinks(){
+  const sec = document.getElementById('cat-drinks');
+  const grid = sec.querySelector('[data-grid]');
+  grid.innerHTML = '';
+  drinksSection.items.forEach(item => grid.appendChild(renderItemRow(item, 'drinks')));
+}
+
+function renderCombos(){
+  const grid = document.getElementById('comboGrid');
+  grid.innerHTML = combos.map(c => {
+    const key = 'combo::' + c.id;
+    const name = 'Combo ' + c.id;
+    return `
+    <div class="panel rounded-lg p-4">
+      <span class="font-mono font-bold text-[24px] leading-none" style="color: var(--ink);">${c.id}</span>
+      <ul class="mt-1.5 space-y-0.5 text-sm leading-relaxed">
+        ${c.items.map(i => `<li>${i}</li>`).join('')}
+      </ul>
+      <button class="add-btn-pill" onclick="addToCart('${escJs(key)}', '${escJs(name)}', 16.99)">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+        Add to Cart
+      </button>
+    </div>
+  `;
+  }).join('');
+}
+
+function renderDinners(){
+  const grid = document.getElementById('dinnerGrid');
+  grid.innerHTML = dinners.map(d => {
+    const key = 'dinner::' + d.name;
+    const price = parsePrice(d.price);
+    return `
+    <div class="panel rounded-lg p-5">
+      <div class="flex items-baseline justify-between">
+        <h3 class="font-display text-lg">${d.name}</h3>
+        <span class="font-mono text-sm" style="color: var(--lacquer);">${d.price}</span>
+      </div>
+      <ul class="mt-2 space-y-0.5 text-sm leading-relaxed opacity-90">
+        ${d.items.map(i => `<li>${i}</li>`).join('')}
+      </ul>
+      <button class="add-btn-pill" onclick="addToCart('${escJs(key)}', '${escJs(d.name)}', ${price})">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+        Add to Cart
+      </button>
+    </div>
+  `;
+  }).join('');
+}
+
+function scrollToTop(){ window.scrollTo({top:0, behavior:'smooth'}); }
+window.scrollToTop = scrollToTop;
+
+// ---------------------------------------------------------------
+// SHOPPING CART
+// ---------------------------------------------------------------
+const TAX_RATE = 0.13;
+let cart = {}; // key -> { en, zh, price, qty }
+
+function cartCountTotal(){
+  return Object.values(cart).reduce((sum, item) => sum + item.qty, 0);
+}
+
+function updateCartBadge(){
+  const n = cartCountTotal();
+  const badge = document.getElementById('cartCount');
+  badge.textContent = n;
+  badge.style.display = n > 0 ? '' : 'none';
+}
+
+function addToCart(key, name, price, num){
+  if (!cart[key]) cart[key] = { name: name, price: price, qty: 0, num: num || '' };
+  cart[key].qty += 1;
+  updateCartBadge();
+  renderCartItems();
+}
+window.addToCart = addToCart;
+
+function changeQty(key, delta){
+  if (!cart[key]) return;
+  cart[key].qty += delta;
+  if (cart[key].qty <= 0) delete cart[key];
+  updateCartBadge();
+  renderCartItems();
+}
+window.changeQty = changeQty;
+
+function removeFromCart(key){
+  delete cart[key];
+  updateCartBadge();
+  renderCartItems();
+}
+window.removeFromCart = removeFromCart;
+
+function renderCartItems(){
+  const container = document.getElementById('cartItems');
+  const emptyMsg = document.getElementById('cartEmpty');
+  const entries = Object.entries(cart);
+
+  if (entries.length === 0) {
+    container.innerHTML = '';
+    emptyMsg.classList.remove('hidden');
+  } else {
+    emptyMsg.classList.add('hidden');
+    container.innerHTML = entries.map(([key, item]) => {
+      const numPrefix = item.num ? `<span class="font-mono" style="color: var(--lacquer);">${item.num}.</span> ` : '';
+      const lineTotal = (item.price * item.qty).toFixed(2);
+      return `
+        <div class="cart-line">
+          <div>
+            <p class="text-sm font-medium leading-snug">${numPrefix}${item.name}</p>
+            <p class="text-xs opacity-60 font-mono mt-0.5">$${item.price.toFixed(2)} each
+              &middot; <button onclick="removeFromCart('${escJs(key)}')" class="underline underline-offset-2" aria-label="Remove">Remove</button>
+            </p>
+          </div>
+          <div class="qty-stepper">
+            <button class="qty-btn" onclick="changeQty('${escJs(key)}', -1)" aria-label="Decrease quantity">−</button>
+            <span class="qty-val">${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty('${escJs(key)}', 1)" aria-label="Increase quantity">+</button>
+          </div>
+          <span class="font-mono text-sm" style="color: var(--lacquer); min-width:3.4rem; text-align:right;">$${lineTotal}</span>
+        </div>
+      `;
+    }).join('');
+  }
+
+  const subtotal = entries.reduce((sum, [, item]) => sum + item.price * item.qty, 0);
+  const tax = subtotal * TAX_RATE;
+  const total = subtotal + tax;
+  document.getElementById('cartSubtotalValue').textContent = '$' + subtotal.toFixed(2);
+  document.getElementById('cartTaxValue').textContent = '$' + tax.toFixed(2);
+  document.getElementById('cartTotalValue').textContent = '$' + total.toFixed(2);
+}
+
+function openCart(){
+  document.getElementById('cartOverlay').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+  renderCartItems();
+}
+window.openCart = openCart;
+
+function closeCart(){
+  document.getElementById('cartOverlay').classList.add('hidden');
+  document.body.style.overflow = '';
+}
+window.closeCart = closeCart;
+
+updateCartBadge();
+
+renderMenu();
+renderCombos();
+renderDinners();
+renderDrinks();
+
+// ---------------------------------------------------------------
+// SEARCH + FILTER
+// ---------------------------------------------------------------
+const searchInput = document.getElementById('searchInput');
+const activeFilters = new Set();
+
+function applyFilters(){
+  const q = searchInput.value.trim().toLowerCase();
+  let visibleCount = 0;
+  document.querySelectorAll('#menuRoot [data-grid] > div').forEach(row => {
+    const nameMatch = !q || row.dataset.name.includes(q);
+    const rowTags = row.dataset.tags.split(',').filter(Boolean);
+    const filterMatch = activeFilters.size === 0 || [...activeFilters].every(f => rowTags.includes(f));
+    const show = nameMatch && filterMatch;
+    row.style.display = show ? '' : 'none';
+    if (show) visibleCount++;
+  });
+
+  document.querySelectorAll('#menuRoot > section').forEach(sec => {
+    const anyVisible = [...sec.querySelectorAll('[data-grid] > div')].some(r => r.style.display !== 'none');
+    sec.style.display = anyVisible ? '' : 'none';
+  });
+
+  const filtering = q.length > 0 || activeFilters.size > 0;
+  resultCount.textContent = filtering ? `${visibleCount} dish${visibleCount === 1 ? '' : 'es'} found` : '';
+  emptyState.classList.toggle('hidden', !(filtering && visibleCount === 0));
+  menuRoot.classList.toggle('hidden', filtering && visibleCount === 0);
+
+  document.getElementById('cat-combos').style.display = filtering ? 'none' : '';
+  document.getElementById('cat-dinner').style.display = filtering ? 'none' : '';
+  document.getElementById('cat-drinks').style.display = filtering ? 'none' : '';
+}
+
+searchInput.addEventListener('input', applyFilters);
+
+document.querySelectorAll('.chip[data-filter]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const f = btn.dataset.filter;
+    if (activeFilters.has(f)) { activeFilters.delete(f); btn.dataset.active = 'false'; }
+    else { activeFilters.add(f); btn.dataset.active = 'true'; }
+    applyFilters();
+  });
+});
+
+// highlight active nav chip on scroll
+const sections = [...document.querySelectorAll('#menuRoot > section')];
+const navButtons = () => [...navScroller.querySelectorAll('button')];
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const idx = sections.indexOf(entry.target);
+      navButtons().forEach((b,i) => b.dataset.active = (i === idx + 1) ? 'true' : 'false');
+    }
+  });
+}, { rootMargin: '-30% 0px -60% 0px' });
+sections.forEach(s => io.observe(s));
+</script>
+
+<!-- ============ CHRISTMAS POPUP ============ -->
+<div id="xmasOverlay" role="dialog" aria-modal="true" aria-labelledby="xmasTitle" hidden>
+  <div class="xmas-card">
+    <button class="xmas-close" id="xmasClose" aria-label="Close">&times;</button>
+    <div class="text-4xl" aria-hidden="true">🎄</div>
+    <h2 id="xmasTitle" class="font-display text-2xl font-bold mt-2 leading-snug">We are open as usual during the Christmas and New Year holidays!</h2>
+    <div class="xmas-times">
+      <div><span>Dec 24 (Thur)</span>11:00 AM – 9:00 PM</div>
+      <div><span>Dec 25 (Fri)</span>11:00 AM – 10:00 PM</div>
+      <div><span>Dec 26 (Sat)</span>11:00 AM – 10:00 PM</div>
+      <div><span>Dec 27 (Sun)</span>12:00 PM – 9:00 PM</div>
+      <div><span>Dec 28 (Mon)</span>11:00 AM – 9:00 PM</div>
+      <div><span>Dec 30 (Wed)</span>11:00 AM – 9:00 PM</div>
+      <div><span>Dec 31 (Thur)</span>12:00 PM – 9:00 PM</div>
+      <div><span>Jan 1 (Fri)</span>11:00 AM – 10:00 PM</div>
+    </div>
+    <p class="font-display text-xl font-bold mt-4" style="color:#E4C765;">Merry Christmas and Happy New Year! 🎅</p>
+    <button class="xmas-ok" id="xmasOk">Close</button>
+  </div>
+</div>
+<script>
+(function(){
+  var ov=document.getElementById('xmasOverlay');
+  function close(){ ov.hidden=true; document.body.style.overflow=''; }
+  ov.hidden=false; document.body.style.overflow='hidden';
+  document.getElementById('xmasClose').onclick=close; document.getElementById('xmasOk').onclick=close;
+  ov.addEventListener('click',function(e){ if(e.target===ov) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+})();
+</script>
+</body>
+</html>
